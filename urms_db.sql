@@ -6,7 +6,8 @@ CREATE TABLE `department` (
   `name` varchar(255) NOT NULL,
   `faculty` varchar(255) NOT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+);
+  ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
  
 CREATE TABLE `users` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
@@ -20,7 +21,7 @@ CREATE TABLE `users` (
   UNIQUE KEY `email` (`email`),
   KEY `fk_user_department` (`department_id`),
   CONSTRAINT `fk_user_department` FOREIGN KEY (`department_id`) REFERENCES `department` (`id`) ON DELETE SET NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+);
 
 CREATE TABLE `programme` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
@@ -30,7 +31,7 @@ CREATE TABLE `programme` (
   PRIMARY KEY (`id`),
   KEY `fk_programme_department` (`department_id`),
   CONSTRAINT `fk_programme_department` FOREIGN KEY (`department_id`) REFERENCES `department` (`id`) ON DELETE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+);
 
 CREATE TABLE `document` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
@@ -53,14 +54,13 @@ CREATE TABLE `document` (
   CONSTRAINT `fk_doc_author` FOREIGN KEY (`author_id`) REFERENCES `users` (`id`),
   CONSTRAINT `fk_doc_programme` FOREIGN KEY (`programme_id`) REFERENCES `programme` (`id`),
   CONSTRAINT `fk_doc_supervisor` FOREIGN KEY (`supervisor_id`) REFERENCES `users` (`id`) ON DELETE SET NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
-
+);
 CREATE TABLE `keyword` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `name` varchar(100) NOT NULL,
   PRIMARY KEY (`id`),
   UNIQUE KEY `name` (`name`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+);
 
 CREATE TABLE `document_keyword` (
   `document_id` int(11) NOT NULL,
@@ -69,7 +69,7 @@ CREATE TABLE `document_keyword` (
   KEY `fk_dk_keyword` (`keyword_id`),
   CONSTRAINT `fk_dk_document` FOREIGN KEY (`document_id`) REFERENCES `document` (`id`) ON DELETE CASCADE,
   CONSTRAINT `fk_dk_keyword` FOREIGN KEY (`keyword_id`) REFERENCES `keyword` (`id`) ON DELETE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+);
 
 CREATE TABLE `download_log` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
@@ -82,8 +82,7 @@ CREATE TABLE `download_log` (
   KEY `fk_dl_user` (`user_id`),
   CONSTRAINT `fk_dl_document` FOREIGN KEY (`document_id`) REFERENCES `document` (`id`) ON DELETE CASCADE,
   CONSTRAINT `fk_dl_user` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE SET NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
-
+);
 CREATE TABLE `audit_log` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `actor_id` int(11) DEFAULT NULL,
@@ -94,4 +93,4 @@ CREATE TABLE `audit_log` (
   PRIMARY KEY (`id`),
   KEY `fk_al_actor` (`actor_id`),
   CONSTRAINT `fk_al_actor` FOREIGN KEY (`actor_id`) REFERENCES `users` (`id`) ON DELETE SET NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+);
